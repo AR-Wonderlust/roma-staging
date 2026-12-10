@@ -25,6 +25,21 @@ permalink: /norte/
 
 </head>
 <body>
+
+<!-- ROMA compact push banner -->
+<aside class="roma-push roma-push--compact" aria-label="Notificaciones de ROMA">
+  <div class="roma-push__title"><span aria-hidden="true">🔔</span><strong>Recibí novedades de ROMA</strong></div>
+  <details class="roma-push__preferences">
+    <summary>Elegir avisos</summary>
+    <div class="roma-push__topics">
+      <label><input type="checkbox" data-roma-push-topic="activities" checked> Actividades y salidas</label>
+      <label><input type="checkbox" data-roma-push-topic="live" checked> Transmisiones en vivo</label>
+    </div>
+  </details>
+  <button type="button" data-roma-push-toggle><span data-roma-push-label>Activar avisos</span></button>
+  <span class="roma-push__status" data-roma-push-status role="status" aria-live="polite">Opcional. Se activa solo si lo elegís.</span>
+</aside>
+
   <a class="skip-link" href="#contenido">Ir al contenido</a>
   <header class="site-header">
     <div class="container nav-wrap">
@@ -96,18 +111,6 @@ permalink: /norte/
   <script>window.ROMA_NORTE_CONFIG = { voiceEndpoint: 'https://n8n.romanomad.travel/webhook/romai-web-voice-staging' };</script>
   <script src="{{ '/assets/js/norte.js' | relative_url }}" defer></script>
 
-<!-- ROMA Web Push section -->
-<section class="roma-push" aria-labelledby="roma-push-title">
-  <h2 id="roma-push-title">Recibí novedades de ROMA</h2>
-  <p>Elegí qué avisos querés recibir. ROMA guarda un identificador técnico y tus categorías para enviarlos; no pedimos nombre, teléfono ni correo. Podés desactivarlos desde este dispositivo cuando quieras.</p>
-  <fieldset>
-    <legend>Tipos de aviso</legend>
-    <label><input type="checkbox" data-roma-push-topic="activities" checked> Nuevas actividades y salidas</label>
-    <label><input type="checkbox" data-roma-push-topic="live" checked> Transmisiones en vivo</label>
-  </fieldset>
-  <button type="button" data-roma-push-toggle><span aria-hidden="true">🔔</span> <span data-roma-push-label>Activar avisos ROMA</span></button>
-  <p data-roma-push-status role="status" aria-live="polite">Las notificaciones se solicitan al tocar el botón.</p>
-</section>
 <script>
   window.ROMAPushConfig = {
     apiBase: "https://push-staging.romanomad.travel/push",
