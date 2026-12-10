@@ -32,7 +32,7 @@
     }
     try {
       const subscription = await currentSubscription();
-      if (buttonLabel) buttonLabel.textContent = subscription ? "Desactivar avisos" : "Activar avisos ROMA";
+      if (buttonLabel) buttonLabel.textContent = subscription ? "Desactivar avisos" : (buttonLabel.dataset.defaultLabel || "Activar avisos ROMA");
       say(subscription ? "Avisos activados en este dispositivo." : "Elegí qué avisos querés recibir.");
     } catch {
       say("No se pudo consultar el estado de las notificaciones.");

@@ -26,19 +26,41 @@ permalink: /norte/
 </head>
 <body>
 
-<!-- ROMA compact push banner -->
-<aside class="roma-push roma-push--compact" aria-label="Notificaciones de ROMA">
-  <div class="roma-push__title"><span aria-hidden="true">🔔</span><strong>Recibí novedades de ROMA</strong></div>
-  <details class="roma-push__preferences">
-    <summary>Elegir avisos</summary>
-    <div class="roma-push__topics">
-      <label><input type="checkbox" data-roma-push-topic="activities" checked> Actividades y salidas</label>
-      <label><input type="checkbox" data-roma-push-topic="live" checked> Transmisiones en vivo</label>
-    </div>
-  </details>
-  <button type="button" data-roma-push-toggle><span data-roma-push-label>Activar avisos</span></button>
-  <span class="roma-push__status" data-roma-push-status role="status" aria-live="polite">Opcional. Se activa solo si lo elegís.</span>
+<!-- ROMA floating push prompt -->
+<aside class="roma-push roma-push--floating" data-roma-push-banner aria-label="Avisos de ROMA">
+  <div class="roma-push__heading"><span aria-hidden="true">🔔</span><strong>Recibí novedades de ROMA</strong></div>
+  <p class="roma-push__description">Actividades, salidas y transmisiones en vivo.</p>
+  <div class="roma-push__actions">
+    <button type="button" data-roma-push-toggle><span data-roma-push-label data-default-label="Sí">Sí</span></button>
+    <button type="button" class="roma-push__later" data-roma-push-later>Luego</button>
+  </div>
+  <p class="roma-push__status" data-roma-push-status role="status" aria-live="polite">Si elegís “Sí”, tu navegador te pedirá permiso.</p>
+  <div hidden>
+    <input type="checkbox" data-roma-push-topic="activities" checked>
+    <input type="checkbox" data-roma-push-topic="live" checked>
+  </div>
 </aside>
+<script>
+(() => {
+  const banner = document.querySelector("[data-roma-push-banner]");
+  const later = banner?.querySelector("[data-roma-push-later]");
+  if (!banner || !later) return;
+  const key = "romaPushPromptSnoozedUntil";
+  try {
+    const until = Number(localStorage.getItem(key) || 0);
+    if (until > Date.now()) banner.hidden = true;
+    else localStorage.removeItem(key);
+  } catch { /* Si el almacenamiento está bloqueado, el aviso sigue disponible. */ }
+  later.addEventListener("click", () => {
+    try { localStorage.setItem(key, String(Date.now() + 7 * 24 * 60 * 60 * 1000)); } catch { /* El cierre sigue funcionando. */ }
+    banner.hidden = true;
+  });
+})();
+</script>
+
+
+
+
 
   <a class="skip-link" href="#contenido">Ir al contenido</a>
   <header class="site-header">
